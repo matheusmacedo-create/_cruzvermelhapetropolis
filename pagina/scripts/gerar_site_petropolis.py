@@ -628,6 +628,161 @@ GUIA_SECOES = [
 ]
 
 
+# Ilustração dos sinais de deslizamento (SVG desenhado no próprio código, sem arquivo).
+# Repete a lista que vem logo abaixo, por isso fica fora dos leitores de tela (aria-hidden).
+_TRACO = 'fill="none" stroke="#1a202c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"'
+_ALERTA = 'fill="none" stroke="#cc0000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"'
+_CHAO = "#e9e4dc"
+_SINAIS = [
+    ("Rachaduras no chão, no piso ou nas paredes", f"""
+<rect x="0" y="82" width="120" height="18" fill="{_CHAO}"/><path d="M0 82h120" {_TRACO}/>
+<rect x="22" y="40" width="76" height="42" fill="#f7f8fa" stroke="#1a202c" stroke-width="2.2"/>
+<path d="M16 42 60 16l44 26" {_TRACO}/>
+<rect x="32" y="50" width="16" height="14" {_TRACO}/><rect x="70" y="56" width="16" height="26" {_TRACO}/>
+<path d="M58 40l-5 10 6 6-6 9 4 7-3 10" {_ALERTA}/>
+<path d="M88 85l6 4-3 4 5 5" {_ALERTA}/>"""),
+    ("Árvores, postes ou cercas inclinados", f"""
+<path d="M0 70 120 50v50H0z" fill="{_CHAO}"/><path d="M0 70 120 50" {_TRACO}/>
+<path d="M30 66V12M84 56V10" fill="none" stroke="#cc0000" stroke-width="2.5" stroke-dasharray="5 4"/>
+<path d="M30 66 46 30" fill="none" stroke="#7a5a3a" stroke-width="5" stroke-linecap="round"/>
+<circle cx="49" cy="23" r="12" fill="#a8c79a" stroke="#1a202c" stroke-width="2.2"/>
+<path d="M56 62l5-14M66 60l5-14M58 55l10-2" {_TRACO}/>
+<path d="M84 56 100 18" fill="none" stroke="#5a6577" stroke-width="4" stroke-linecap="round"/>
+<path d="M92 26l13 5" {_TRACO}/>
+<path d="M30 32a34 34 0 0 1 13.8 2.9M84 22a34 34 0 0 1 13.2 2.6" fill="none" stroke="#cc0000" stroke-width="4" stroke-linecap="round"/>"""),
+    ("Degraus, desníveis ou fendas no terreno", f"""
+<path d="M0 46h56l4 16h60v38H0z" fill="{_CHAO}"/>
+<path d="M0 46h56l4 16h60" {_TRACO}/>
+<path d="M17 46l4 9-2 6 5 13 3-12 3-7 2-9z" fill="#1a202c"/>
+<path d="M50 46h6l4 16h8" {_ALERTA}/>
+<path d="M25 24v14M20 33l5 5 5-5M58 20v14M53 29l5 5 5-5" {_ALERTA}/>
+<path d="M84 62v-5M88 62v-7M92 62v-4M6 46v-5M10 46v-7" fill="none" stroke="#6b8f5e" stroke-width="2" stroke-linecap="round"/>"""),
+    ("O piso da casa levantando", f"""
+<path d="M10 16v66M110 16v66" {_TRACO}/>
+<path d="M10 82h28q22-22 44 0h28v18H10z" fill="{_CHAO}"/>
+<path d="M10 82h28q22-22 44 0h28" fill="none" stroke="#1a202c" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M24 82v-4M96 82v-4" {_TRACO}/>
+<path d="M60 96V72M53 79l7-7 7 7" {_ALERTA}/>
+<path d="M14 64h22M17 64v18M33 64v18" {_TRACO}/>"""),
+    ("Barulhos vindos do chão, como pequenos tremores", f"""
+<path d="M0 62h120v38H0z" fill="{_CHAO}"/>
+<path d="M0 62l12-3 12 3 12-3 12 3 12-3 12 3 12-3 12 3 12-3 12 3" {_TRACO}/>
+<ellipse cx="30" cy="80" rx="7" ry="4" fill="#c9c1b4"/><ellipse cx="86" cy="86" rx="9" ry="5" fill="#c9c1b4"/><ellipse cx="62" cy="92" rx="5" ry="3" fill="#c9c1b4"/>
+<path d="M48 50q12-10 24 0M38 40q22-18 44 0M28 30q32-26 64 0" {_ALERTA}/>"""),
+]
+_AGUA = "#9cc3dc"
+_ONDA = 'fill="none" stroke="#4f86a8" stroke-width="2" stroke-linecap="round"'
+_PROIBIDO = '<circle cx="60" cy="50" r="40" fill="none" stroke="#cc0000" stroke-width="5"/><path d="M32 78 88 22" stroke="#cc0000" stroke-width="5" stroke-linecap="round"/>'
+
+
+def _pessoa(x: float, y: float) -> str:
+    """Pessoa simples em pé, com os pés em (x, y)."""
+    return (f'<circle cx="{x}" cy="{y - 34}" r="6" fill="#1a202c"/>'
+            f'<path d="M{x} {y - 27}v14M{x} {y - 13}l-6 13M{x} {y - 13}l6 13M{x} {y - 23}l-7 7M{x} {y - 23}l7 6" {_TRACO}/>')
+
+
+_RIOS = [
+    ("Afaste-se do rio", f"""
+<path d="M50 76h70v24H50z" fill="{_CHAO}"/><path d="M50 76h70M50 76v24" {_TRACO}/>
+<rect x="0" y="84" width="49" height="16" fill="{_AGUA}"/>
+<path d="M4 88q5-4 10 0t10 0 10 0 10 0" {_ONDA}/>
+{_pessoa(76, 76)}
+<path d="M90 56h22M106 50l6 6-6 6" {_ALERTA}/>"""),
+    ("Nunca atravesse rua, ponte ou avenida alagada", f"""
+<path d="M30 66 38 52h40l8 14z" fill="#f7f8fa" stroke="#1a202c" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M42 55h14v8H40zM60 55h14l3 8H60z" fill="#cfe3ef"/>
+<rect x="0" y="64" width="120" height="36" fill="{_AGUA}"/>
+<path d="M6 72q6-4 12 0t12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0" {_ONDA}/>
+{_PROIBIDO}"""),
+    ("Vá para um lugar alto", f"""
+<path d="M0 100V84q40 0 66-42 14-10 54-10v68z" fill="{_CHAO}"/>
+<path d="M0 84q40 0 66-42 14-10 54-10" {_TRACO}/>
+<rect x="0" y="86" width="120" height="14" fill="{_AGUA}"/>
+<path d="M4 90q5-4 10 0t10 0 10 0" {_ONDA}/>
+{_pessoa(96, 32)}
+<path d="M26 74q22-8 36-28M54 46l8 0 1 8" {_ALERTA}/>"""),
+]
+
+_LEVAR = [
+    ("Documentos e objetos de valor, em saco plástico bem fechado", f"""
+<rect x="26" y="18" width="68" height="70" rx="6" fill="#eef4f8" stroke="#1a202c" stroke-width="2.2"/>
+<path d="M26 30h68" {_TRACO}/><rect x="70" y="26" width="8" height="8" rx="1" fill="#cc0000"/>
+<rect x="36" y="38" width="30" height="40" fill="#fff" stroke="#1a202c" stroke-width="2"/>
+<path d="M41 46h20M41 52h20M41 58h14" fill="none" stroke="#5a6577" stroke-width="2" stroke-linecap="round"/>
+<rect x="56" y="58" width="30" height="20" rx="3" fill="#f7f8fa" stroke="#1a202c" stroke-width="2"/>
+<circle cx="64" cy="67" r="4" fill="#5a6577"/><path d="M71 64h10M71 70h8" fill="none" stroke="#5a6577" stroke-width="2" stroke-linecap="round"/>"""),
+    ("Remédios", f"""
+<rect x="26" y="22" width="34" height="12" rx="2" fill="#1a202c"/>
+<rect x="28" y="34" width="30" height="50" rx="4" fill="#fff" stroke="#1a202c" stroke-width="2.2"/>
+<rect x="32" y="48" width="22" height="18" fill="#f7f8fa" stroke="#5a6577" stroke-width="1.5"/>
+<rect x="66" y="40" width="32" height="44" rx="4" fill="#f7f8fa" stroke="#1a202c" stroke-width="2.2"/>
+<circle cx="75" cy="52" r="4" fill="#cc0000"/><circle cx="89" cy="52" r="4" fill="#cc0000"/><circle cx="75" cy="64" r="4" fill="#cc0000"/><circle cx="89" cy="64" r="4" fill="#cc0000"/><circle cx="75" cy="76" r="4" fill="#cc0000"/><circle cx="89" cy="76" r="4" fill="#e9e4dc" stroke="#5a6577" stroke-width="1.5"/>"""),
+    ("Água potável e roupas", f"""
+<rect x="24" y="18" width="12" height="8" rx="1" fill="#1a202c"/>
+<rect x="20" y="26" width="20" height="60" rx="6" fill="#cfe3ef" stroke="#1a202c" stroke-width="2.2"/>
+<path d="M22 44h16" {_ONDA}/>
+<path d="M56 38l12-8h22l12 8-6 12-6-4v38H68V46l-6 4z" fill="#fff" stroke="#1a202c" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M72 30q7 7 14 0" {_TRACO}/>"""),
+    ("Lanterna e pilhas. Não use vela nem lamparina", f"""
+<path d="M64 42 86 36v32l-22-6z" fill="#fff1a8"/>
+<rect x="14" y="44" width="40" height="16" rx="3" fill="#5a6577"/>
+<path d="M54 40h10v24H54z" fill="#1a202c"/>
+<rect x="16" y="72" width="20" height="10" rx="2" fill="#1a202c"/><rect x="36" y="75" width="3" height="4" fill="#1a202c"/>
+<rect x="44" y="72" width="20" height="10" rx="2" fill="#1a202c"/><rect x="64" y="75" width="3" height="4" fill="#1a202c"/>
+<rect x="98" y="20" width="10" height="20" rx="1" fill="#fff" stroke="#1a202c" stroke-width="2"/>
+<path d="M103 8q6 6 0 11-6-5 0-11z" fill="#f2a33a"/>
+<circle cx="103" cy="24" r="16" fill="none" stroke="#cc0000" stroke-width="3.5"/><path d="M92 35l22-22" stroke="#cc0000" stroke-width="3.5" stroke-linecap="round"/>"""),
+    ("Animais de estimação", f"""
+<path d="M46 36q14-16 28 0" {_TRACO}/>
+<rect x="24" y="36" width="72" height="50" rx="8" fill="#f7f8fa" stroke="#1a202c" stroke-width="2.2"/>
+<path d="M50 56l-4-10 9 6zM70 56l4-10-9 6z" fill="#c99a6b"/>
+<circle cx="60" cy="64" r="11" fill="#d9b48a"/>
+<circle cx="56" cy="62" r="1.6" fill="#1a202c"/><circle cx="64" cy="62" r="1.6" fill="#1a202c"/><path d="M58 67q2 2 4 0" {_TRACO}/>
+<rect x="40" y="46" width="40" height="32" rx="3" fill="none" stroke="#1a202c" stroke-width="2"/>
+<path d="M50 46v32M60 46v32M70 46v32" fill="none" stroke="#5a6577" stroke-width="1.8"/>"""),
+]
+
+_EM_CASA = [
+    ("Desligue o quadro geral (a chave geral da luz) antes de a água entrar", f"""
+<rect x="30" y="14" width="52" height="72" rx="3" fill="#f7f8fa" stroke="#1a202c" stroke-width="2.2"/>
+<path d="M38 24h8v12h-8zM50 24h8v12h-8zM62 24h8v12h-8zM38 40h8v12h-8zM50 40h8v12h-8zM62 40h8v12h-8z" fill="#fff" stroke="#5a6577" stroke-width="1.5"/>
+<rect x="44" y="58" width="24" height="22" rx="2" fill="#fff" stroke="#1a202c" stroke-width="2"/>
+<rect x="50" y="68" width="12" height="9" rx="1" fill="#1a202c"/>
+<path d="M96 46v26M89 65l7 7 7-7" {_ALERTA}/>
+<rect x="0" y="92" width="120" height="8" fill="{_AGUA}"/>"""),
+    ("Feche os registros de gás e de água", f"""
+<path d="M8 66h104" fill="none" stroke="#5a6577" stroke-width="10" stroke-linecap="round"/>
+<rect x="48" y="54" width="24" height="24" rx="4" fill="#1a202c"/>
+<path d="M60 54V40" {_TRACO}/>
+<circle cx="60" cy="34" r="12" fill="#fff" stroke="#1a202c" stroke-width="2.6"/>
+<path d="M48 34h24M60 22v24" {_TRACO}/>
+<path d="M40 24a24 24 0 0 1 40 0" {_ALERTA}/><path d="M73 17l7 7-9 2" {_ALERTA}/>"""),
+    ("Fio caído na rua. Não se aproxime e não toque", f"""
+<rect x="0" y="88" width="120" height="12" fill="{_CHAO}"/><path d="M0 88h120" {_TRACO}/>
+<path d="M24 88V12M14 18h20" fill="none" stroke="#5a6577" stroke-width="4" stroke-linecap="round"/>
+<path d="M30 18q6 40 42 70" fill="none" stroke="#1a202c" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M70 82l6-6M76 88l8-2M66 78l-2-8M78 80l7-7" {_ALERTA}/>
+<path d="M96 14l16 28H80z" fill="#fff" stroke="#cc0000" stroke-width="3" stroke-linejoin="round"/>
+<path d="M96 24v8" stroke="#1a202c" stroke-width="3" stroke-linecap="round"/><circle cx="96" cy="37" r="1.8" fill="#1a202c"/>"""),
+]
+
+
+def figura(itens: list[tuple[str, str]]) -> str:
+    """Quadros ilustrados (SVG no próprio código). Repetem o texto ao lado, por isso aria-hidden."""
+    return (
+        f'<div class="guia-figura" style="--n:{len(itens)}" aria-hidden="true">'
+        + "".join(
+            f'<figure><svg viewBox="0 0 120 100" width="120" height="100" focusable="false">{desenho.strip()}</svg>'
+            f"<figcaption>{esc(rotulo)}</figcaption></figure>"
+            for rotulo, desenho in itens
+        )
+        + "</div>"
+    )
+
+
+ILUSTRACAO_SINAIS = figura(_SINAIS)
+
+
 def guia_chuvas() -> str:
     t199, t193, t192, t190 = tel("199"), tel("193"), tel("192"), tel("190")
     indice = "".join(f'<li><a href="#{a}">{esc(r)}</a></li>' for a, r in GUIA_SECOES)
@@ -691,6 +846,7 @@ def guia_chuvas() -> str:
 </ul>
 <p><b>Saia primeiro. Avise depois.</b></p>"""),
         secao("deslizamento", f"""<h3>Sinais de que o terreno está se movendo:</h3>
+{ILUSTRACAO_SINAIS}
 <ul>
   <li>rachaduras no chão, no piso ou nas paredes;</li>
   <li>árvores, postes ou cercas inclinados;</li>
@@ -715,6 +871,7 @@ def guia_chuvas() -> str:
 <p><b>Depois de um deslizamento:</b> não entre no local sem autorização e não volte para casa até a Defesa Civil liberar.</p>"""),
         secao("rios", """<p>Em Petrópolis, os rios podem subir <b>muito rápido</b>. No Centro, o Rio Quitandinha pode transbordar em poucos minutos depois de uma chuva forte.</p>
 <h3>Quando o rio sobe ou a rua alaga:</h3>
+""" + figura(_RIOS) + """
 <ul>
   <li><b>Afaste-se do rio.</b></li>
   <li><b>Nunca atravesse rua, ponte ou avenida alagada</b>, nem de carro, moto ou bicicleta. A força da água arrasta.</li>
@@ -732,6 +889,7 @@ def guia_chuvas() -> str:
 </ul>
 <p><b>Como saber qual está aberto.</b> Nem todos os pontos abrem a cada chuva. <b>Confirme pelos canais oficiais</b> da Defesa Civil. A relação dos pontos está no plano de contingência, no site da Prefeitura (Defesa Civil, Planos de Contingência). <b>Descubra o ponto mais próximo de você antes da chuva, e combine com a família o caminho e o ponto de encontro.</b></p>
 <h3>O que levar (e o que fazer ao sair):</h3>
+""" + figura(_LEVAR) + """
 <ul>
   <li><b>documentos e objetos de valor, em saco plástico bem fechado</b>;</li>
   <li><b>remédios</b>;</li>
@@ -751,7 +909,8 @@ def guia_chuvas() -> str:
 <p><b>Idosos e pessoas com dificuldade de locomoção.</b> Combine antes quem ajuda cada pessoa a sair e <b>saia ao primeiro aviso</b>, sem esperar o último momento. Deixe os remédios de uso contínuo separados com os documentos.</p>
 <p><b>Pessoas acamadas, gestantes e pessoas com deficiência.</b> Em caso de dúvida sobre como sair ou como pedir ajuda, <b>ligue {t199} (Defesa Civil)</b>.</p>
 <p><b>Animais.</b> Recolha-os e leve-os com você. Garanta a segurança deles.</p>"""),
-        secao("em-casa", f"""<ul>
+        secao("em-casa", figura(_EM_CASA) + f"""
+<ul>
   <li><b>Energia.</b> Em risco de alagamento, desligue os aparelhos e o <b>quadro geral</b> (a chave geral da luz), <b>antes de a água entrar</b>. Se a água já chegou ao quadro, não toque nele. Não use equipamento elétrico que tenha molhado.</li>
   <li><b>Gás e água.</b> Feche os registros de gás e de água quando precisar sair ou quando o risco estiver alto.</li>
   <li><b>Luz.</b> Tenha lanterna e pilhas. <b>Não use vela nem lamparina.</b></li>
