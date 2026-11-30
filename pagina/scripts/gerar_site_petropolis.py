@@ -952,7 +952,7 @@ def guia_chuvas() -> str:
 <b>O plano de contingência</b> está no site da Prefeitura (Defesa Civil, Planos de Contingência).</p>"""),
         secao("cruz-vermelha", f"""<p>Humanidade é o primeiro princípio do Movimento Internacional da Cruz Vermelha e do Crescente Vermelho: proteger a vida e a saúde, com atenção a quem está mais perto do perigo. Este guia existe para ajudar você, sua família e seus vizinhos a se prepararem. Em emergência, <b>o aviso e a orientação vêm da Defesa Civil: ligue {t199}.</b></p>"""),
         secao("fontes", f"""<ul class="guia-fontes">
-  <li>Prefeitura de Petrópolis. <b>Plano de Contingência para Chuvas Intensas, Verão 2026/2027, versão 1</b> (aberta a contribuições). {fonte("PDF", "https://www.petropolis.rj.gov.br/pmp/index.php/downloads/105-downloads/67-defesa-civil/102-planos-de-contingencia/218-2026?download=971:plano-de-contingencia-para-chuvas-intensas-verao-2026-2027")} · {fonte("Página de planos da Defesa Civil", "https://www.petropolis.rj.gov.br/pmp/index.php/defesa-civil/planos-de-contingencia")}</li>
+  <li>Prefeitura de Petrópolis. <b>Plano de Contingência para Chuvas Intensas, Verão 2026/2027, versão 2</b> (novembro de 2026). {fonte("PDF", "https://www.petropolis.rj.gov.br/pmp/index.php/downloads/105-downloads/67-defesa-civil/102-planos-de-contingencia/218-2026?download=971:plano-de-contingencia-para-chuvas-intensas-verao-2026-2027")} · {fonte("Página de planos da Defesa Civil", "https://www.petropolis.rj.gov.br/pmp/index.php/defesa-civil/planos-de-contingencia")}</li>
   <li>Ministério da Integração e do Desenvolvimento Regional (MDR). {fonte("Como agir? Deslizamento", "https://www.gov.br/mdr/pt-br/assuntos/protecao-e-defesa-civil/deslizamento.pdf")}</li>
   <li>MDR. {fonte("Como agir? Alagamentos", "https://www.gov.br/mdr/pt-br/assuntos/protecao-e-defesa-civil/copy2_of_ComoagirAlagamentosMDR.pdf")}</li>
   <li>MDR. {fonte("Chuvas intensas", "https://www.gov.br/mdr/pt-br/assuntos/protecao-e-defesa-civil/chuvas_intensas.pdf")}</li>
@@ -970,7 +970,7 @@ def guia_chuvas() -> str:
   <div class="wrap guia-largura">
     <h1>Guia de orientação para as chuvas de verão em Petrópolis</h1>
     <p class="guia-subtitulo"><b>Como se preparar, como receber os alertas e o que fazer quando a chuva é forte. Verão 2026/2027.</b></p>
-    <p class="pequeno"><i>Atualizado em 06/11/2026 · base: Plano de Contingência para Chuvas Intensas 2026/2027 da Prefeitura de Petrópolis (versão 1)</i></p>
+    <p class="pequeno"><i>Atualizado em 30/11/2026 · base: Plano de Contingência para Chuvas Intensas 2026/2027 da Prefeitura de Petrópolis (versão 2, novembro de 2026)</i></p>
   </div>
 </section>
 <div class="wrap guia-largura">
