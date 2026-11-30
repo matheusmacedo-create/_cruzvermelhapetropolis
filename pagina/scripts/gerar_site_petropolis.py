@@ -52,7 +52,7 @@ FOTOS = json.loads((SITE / "assets" / "fotos" / "creditos.json").read_text(encod
 # Guia das chuvas (/guia-das-chuvas/): a página é gerada sempre, mas fica fora do menu e
 # dos buscadores (noindex) até sair a versão final do Plano de Contingência 2026/2027 da
 # Prefeitura. Antes de virar para True, reconferir o texto na versão final do plano.
-GUIA_CHUVAS_NO_AR = False
+GUIA_CHUVAS_NO_AR = True
 
 MENU = [
     ("/quem-somos/", "Quem somos"),
