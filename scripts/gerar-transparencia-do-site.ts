@@ -44,7 +44,7 @@ type Documento = { arquivo: string; categoria: Categoria; titulo: string; period
 const DOCUMENTOS: Documento[] = [
   {
     arquivo: 'ata-de-eleicao-e-posse-2026.pdf', categoria: 'atas', titulo: 'Ata de eleição e posse da Diretoria Municipal (31/08/2026)', periodo: 'Mandato de 31/08/2026 a 30/08/2030',
-    descricao: 'Ata da Assembleia Geral Ordinária que elegeu e deu posse à Diretoria Municipal, registrada no Registro Civil de Pessoas Jurídicas de Petrópolis em 08/10/2026. Versão pública: CPF, identidade, endereço e e-mail das pessoas estão tarjados; a íntegra pode ser pedida pelo pedido de documentos.',
+    descricao: 'Ata da Assembleia Geral Ordinária que elegeu e deu posse à Diretoria Municipal, registrada no Registro Civil de Pessoas Jurídicas de Petrópolis em 08/10/2026. Versão pública: CPF, identidade, endereço e e-mail das pessoas, os selos de assinatura digital e o selo do cartório estão tarjados; a íntegra pode ser pedida pelo pedido de documentos.',
     publicadoEm: '2026-12-08T12:00:00Z',
   },
   {
