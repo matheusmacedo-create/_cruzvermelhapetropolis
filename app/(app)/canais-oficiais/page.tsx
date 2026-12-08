@@ -80,6 +80,7 @@ export default async function CanaisOficiaisPage() {
   const sugestao: Canal[] = versoes.length ? [] : [
     { tipo: 'site', rotulo: ROTULO_DO_CANAL.site, valor: new URL(origem).host, url: `${origem}/` },
     { tipo: 'email', rotulo: ROTULO_DO_CANAL.email, valor: DADOS_DA_FILIAL.email, url: null },
+    ...DADOS_DA_FILIAL.fixos.map((t): Canal => ({ tipo: 'telefone', rotulo: 'Telefone fixo', valor: t, url: null })),
     { tipo: 'telefone', rotulo: ROTULO_DO_CANAL.telefone, valor: DADOS_DA_FILIAL.telefone, url: null },
     { tipo: 'endereco', rotulo: ROTULO_DO_CANAL.endereco, valor: DADOS_DA_FILIAL.endereco, url: null },
     { tipo: 'cnpj', rotulo: ROTULO_DO_CANAL.cnpj, valor: DADOS_DA_FILIAL.cnpj, url: null },
