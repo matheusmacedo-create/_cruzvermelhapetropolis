@@ -19,5 +19,7 @@ export const DADOS_DA_FILIAL = {
   telefone: '(21) 99605-6454',
   /** Os dois números atendem também pelo WhatsApp. */
   telefones: ['(21) 99605-6454', '(21) 97465-0301'],
+  /** Os fixos da sede, como estão no cartão CNPJ. */
+  fixos: ['(24) 2243-4758', '(24) 3113-0074'],
   instagram: '_cruzvermelhapetropolis',
 } as const

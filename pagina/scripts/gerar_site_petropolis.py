@@ -28,10 +28,22 @@ FILIAL = {
     "cep": "25680-120",
     "email": "contato@cruzvermelhapetropolis.org",
     "telefones": ["(21) 99605-6454", "(21) 97465-0301"],
+    # Os fixos da sede, como estão no cartão CNPJ (não são WhatsApp).
+    "fixos": ["(24) 2243-4758", "(24) 3113-0074"],
     "instagram": "_cruzvermelhapetropolis",
 }
 INSTAGRAM = f"https://www.instagram.com/{FILIAL['instagram']}/"
-TEL = {t: "+55" + "".join(c for c in t if c.isdigit()) for t in FILIAL["telefones"]}
+TEL = {t: "+55" + "".join(c for c in t if c.isdigit()) for t in FILIAL["fixos"] + FILIAL["telefones"]}
+# Todos os números, na ordem em que aparecem: fixos da sede, depois os celulares.
+TODOS_OS_TELEFONES = FILIAL["fixos"] + FILIAL["telefones"]
+
+# A Diretoria Municipal em exercício (ata da Assembleia Geral Ordinária de 31/08/2026,
+# registrada no Registro Civil de Pessoas Jurídicas de Petrópolis em 08/10/2026).
+DIRETORIA = [
+    ("Presidente", "Jorge Augusto Gonçalves Braz"),
+    ("Vice-Presidente", "Paulo Cesar da Silva"),
+    ("Diretor-Tesoureiro", "Joel Martins da Costa"),
+]
 
 
 def zap(telefone: str, mensagem: str = "Olá! Vim pelo site da Cruz Vermelha Petrópolis.") -> str:
@@ -121,7 +133,7 @@ def cabecalho(atual: str) -> str:
 
 
 def rodape() -> str:
-    tels = " · ".join(f'<a href="tel:{TEL[t]}">{t}</a>' for t in FILIAL["telefones"])
+    tels = " · ".join(f'<a href="tel:{TEL[t]}">{t}</a>' for t in TODOS_OS_TELEFONES)
     links = "".join(f'<li><a href="{h}">{r}</a></li>' for h, r in MENU + [("/doe/", "Doe"), ("/privacidade/", "Privacidade"), ("/creditos/", "Créditos das fotos")])
     return f"""<footer class="rodape">
   <div class="wrap rodape-grade">
@@ -158,7 +170,7 @@ ORGANIZACAO = {
     "url": ORIGEM + "/",
     "logo": ORIGEM + "/assets/logo-cvb-petropolis.png",
     "email": FILIAL["email"],
-    "telephone": [TEL[t] for t in FILIAL["telefones"]],
+    "telephone": [TEL[t] for t in TODOS_OS_TELEFONES],
     "taxID": FILIAL["cnpj"],
     "address": {
         "@type": "PostalAddress",
@@ -287,7 +299,7 @@ def home() -> str:
         for i, t, x, h, b in cartoes
     )
     chips = "".join(f'<li><a href="/principios-fundamentais/#{p[0].lower()}">{p[0]}</a></li>' for p in PRINCIPIOS)
-    tels = " · ".join(f'<a href="tel:{TEL[t]}">{t}</a>' for t in FILIAL["telefones"])
+    tels = " · ".join(f'<a href="tel:{TEL[t]}">{t}</a>' for t in TODOS_OS_TELEFONES)
     return f"""<section class="hero">
   {foto("hero", "hero-img", "eager")}
   <div class="wrap hero-texto">
@@ -376,6 +388,7 @@ def home() -> str:
 
 
 def quem_somos() -> str:
+    diretoria = "\n".join(f"      <li><b>{esc(cargo)}:</b> {esc(nome)}</li>" for cargo, nome in DIRETORIA)
     return topo_de_pagina("Quem somos", "A Cruz Vermelha em Petrópolis",
         "A filial do Município de Petrópolis da Cruz Vermelha Brasileira.", "rionegro") + f"""
 <section class="secao">
@@ -383,6 +396,12 @@ def quem_somos() -> str:
     <h2>A filial</h2>
     <p>A <b>{esc(FILIAL['nome'])}</b> é uma associação privada sem fins lucrativos, inscrita no CNPJ sob o nº {FILIAL['cnpj']} desde 14 de novembro de 2007, com sede na {esc(FILIAL['rua'])}, no Centro de Petrópolis.</p>
     <p>Faz parte da Cruz Vermelha Brasileira, a Sociedade Nacional do Brasil, e com ela do Movimento Internacional da Cruz Vermelha e do Crescente Vermelho, presente em 191 países.</p>
+    <h2 id="diretoria">Diretoria</h2>
+    <p>A filial é dirigida pela Diretoria Municipal, eleita em Assembleia Geral Ordinária em 31 de agosto de 2026, para o mandato de 31 de agosto de 2026 a 30 de agosto de 2030:</p>
+    <ul>
+{diretoria}
+    </ul>
+    <p>A ata de eleição e posse, registrada no Registro Civil de Pessoas Jurídicas de Petrópolis em 8 de outubro de 2026, está no <a href="/transparencia/">portal da transparência</a>.</p>
     <h2>Nossa missão</h2>
     <blockquote>Prevenir e aliviar, com absoluta imparcialidade, os sofrimentos humanos, contribuindo para a defesa da vida, da saúde e da dignidade humana.</blockquote>
     <h2>O que fazemos</h2>
@@ -1015,7 +1034,7 @@ def principios() -> str:
 
 
 def contato() -> str:
-    tels = "<br>".join(f'<a href="tel:{TEL[t]}">{t}</a>' for t in FILIAL["telefones"])
+    tels = "<br>".join(f'<a href="tel:{TEL[t]}">{t}</a>' for t in TODOS_OS_TELEFONES)
     return topo_de_pagina("Contato", "Fale com a filial",
         "Estamos no Centro de Petrópolis.", "imperial") + f"""
 <section class="secao">

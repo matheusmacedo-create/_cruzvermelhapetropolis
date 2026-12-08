@@ -446,7 +446,7 @@ export function cabecalhoDoSite(origem: string, ativo?: ItemDoMenu): string {
 export function rodapeDoSite(origem: string, ano: number | string): string {
   const o = escapar(origem)
   const f = DADOS_DA_FILIAL
-  const tels = f.telefones.map((t) => `<a href="tel:+55${digitos(t)}">${t}</a>`).join(' · ')
+  const tels = [...f.fixos, ...f.telefones].map((t) => `<a href="tel:+55${digitos(t)}">${t}</a>`).join(' · ')
   const zaps = f.telefones.map((t) => `<a href="${escapar(linkDoZap(t))}" rel="noopener" target="_blank">${t}</a>`).join(' · ')
   const links = [...MENU_DO_SITE.map((m) => [m.caminho, m.rotulo]), ['/doe/', 'Doe'], ['/canais-oficiais/', 'Canais oficiais'], ['/verificar/', 'Verificar um documento'], ['/privacidade/', 'Privacidade'], ['/creditos/', 'Créditos das fotos']]
     .map(([c, r]) => `<li><a href="${o}${c}">${r}</a></li>`).join('')

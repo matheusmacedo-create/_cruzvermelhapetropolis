@@ -88,6 +88,22 @@ criado. Marque o item quando o canal novo estiver no ar e o código apontar para
 > (`/assets/site.css?v=`, lida da home) e a medição (gtag + GTM) do site de
 > Petrópolis; saíram o aviso de cookies e o Pixel da Meta do RJ.
 
+> **08/12/2026 — documentos oficiais no portal, diretoria e fixos no site.**
+> O Google para organizações sem fins lucrativos validou a filial, mas não
+> confirmou o vínculo de quem pediu: o site não trazia o nome de ninguém, o
+> portal só tinha exemplos e os telefones não batiam com o cartão CNPJ. Mudou:
+> Quem somos ganhou a seção "Diretoria" (presidente, vice e diretor-tesoureiro,
+> mandato de 31/08/2026 a 30/08/2030); o portal saiu do modo de demonstração e
+> traz a ata de eleição e posse (tarjada, em imagem) e o comprovante do CNPJ,
+> listados em `scripts/gerar-transparencia-do-site.ts` (o antigo
+> `gerar-transparencia-de-exemplo.ts`), e `/transparencia/` e
+> `/canais-oficiais/` deixaram de ter `noindex`; os fixos (24) 2243-4758 e
+> (24) 3113-0074 entraram no rodapé, no contato, nos canais oficiais e nos
+> dados estruturados (`fixos`, em `lib/site/juridico.ts` e no gerador do site).
+> Ao publicar, apague os PDFs `exemplo-*` de `public_html/transparencia/arquivos/`.
+> Falta: estatuto, demonstrações contábeis e relatório de atividades no portal,
+> e trocar na Receita o Gmail do cartão CNPJ pelo contato@.
+
 > **01/11/2026 — revisão do nome em todo o repositório.** Nenhum texto, endereço,
 > CNPJ ou nome da filial do RJ ficou no código, nos textos, nos testes e na
 > documentação: domínio e e-mails passaram para `cruzvermelhapetropolis.org` (a
